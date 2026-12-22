@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASAS Sejarah - SMA Negeri 29 Maluku Tengah</title>
+  <style>
+    /* =========================================
+       VARIABEL WARNA & RESET DASAR (100% OFFLINE)
+       ========================================= */
+    :root {
+      --navy: #0b2545;
+      --navy-light: #134074;
+      --navy-dark: #061529;
+      --gold: #d4af37;
+      --gold-light: #f0d77b;
+      --gold-dark: #aa8a20;
+      --bg: #f4f6f9;
+      --white: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --radius: 10px;
+      --shadow: 0 4px 12px rgba(11, 37, 69, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================================
+       HEADER & FOOTER
+       ========================================= */
+    .app-header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+      color: var(--white);
+      border-bottom: 4px solid var(--gold);
+      padding: 14px 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .logo-box svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .brand-text h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: var(--gold-light);
+    }
+
+    .brand-text p {
+      font-size: 0.85rem;
+      color: #e2e8f0;
+    }
+
+    .timer-badge {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--gold);
+      color: var(--white);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timer-badge.urgent {
+      background: var(--danger);
+      border-color: #fca5a5;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.75; }
+    }
+
+    .app-footer {
+      margin-top: auto;
+      text-align: center;
+      padding: 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--white);
+    }
+
+    /* =========================================
+       CONTAINER & KARTU
+       ========================================= */
+    .main-container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 1.3rem;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .badge-navy { background: #e0e7ff; color: var(--navy); }
+    .badge-gold { background: var(--warning-bg); color: var(--warning); }
+    .badge-success { background: var(--success-bg); color: var(--success); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+
+    /* =========================================
+       HALAMAN (VIEWS)
+       ========================================= */
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* =========================================
+       TOMBOL
+       ========================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--navy-light);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: var(--gold-light);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: #f1f5f9;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: var(--white);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: var(--white);
+    }
+
+    .btn-sm {
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* =========================================
+       FORM INPUT
+       ========================================= */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--navy);
+      font-size: 0.95rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--white);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--navy-light);
+      box-shadow: 0 0 0 3px rgba(19, 64, 116, 0.12);
+    }
+
+    textarea.form-control {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    /* =========================================
+       HERO PEMBUKA
+       ========================================= */
+    .hero-box {
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .hero-logo {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(11, 37, 69, 0.12);
+    }
+
+    .hero-title {
+      font-size: 1.7rem;
+      color: var(--navy);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--gold-dark);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      max-width: 780px;
+      margin: 24px auto;
+      text-align: left;
+    }
+
+    .info-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--gold);
+      padding: 12px 14px;
+      border-radius: 8px;
+    }
+
+    .info-item small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .info-item strong {
+      color: var(--navy);
+      font-size: 0.96rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+
+    /* =========================================
+       LAYOUT UJIAN
+       ========================================= */
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .question-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 20px;
+      line-height: 1.65;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: var(--white);
+    }
+
+    .option-label:hover {
+      border-color: var(--navy-light);
+      background: #f8fafc;
+    }
+
+    .option-label.selected {
+      border-color: var(--navy);
+      background: #eff6ff;
+      box-shadow: 0 0 0 2px rgba(11, 37, 69, 0.1);
+    }
+
+    .option-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: var(--navy);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+    }
+
+    .option-label.selected .option-letter {
+      background: var(--navy);
+      color: var(--gold-light);
+    }
+
+    .option-text {
+      padding-top: 3px;
+      font-size: 0.98rem;
+    }
+
+    .exam-nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid #e2e8f0;
+      flex-wrap: wrap;
+    }
+
+    .number-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .num-btn {
+      height: 42px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--navy);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .num-btn.answered {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    .num-btn.active {
+      outline: 3px solid var(--gold);
+      outline-offset: 1px;
+    }
+
+    .legend {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .legend span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* =========================================
+       TABEL & DASHBOARD GURU
+       ========================================= */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    th {
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    tr:hover td {
+      background: #f8fafc;
+    }
+
+    .score-highlight {
+      text-align: center;
+      background: linear-gradient(135deg, #f8fafc, #eff6ff);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .score-big {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .alert-box {
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+      border-left: 4px solid;
+    }
+
+    .alert-info {
+      background: #eff6ff;
+      border-color: var(--navy-light);
+      color: var(--navy);
+    }
+
+    .alert-warning {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+      color: #78350f;
+    }
+
+    .alert-success {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+    }
+
+    .essay-grade-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .rubric-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      margin: 10px 0;
+      color: #78350f;
+    }
+
+    /* =========================================
+       MODAL KUSTOM (TANPA ALERT/CONFIRM)
+       ========================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 21, 41, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: var(--radius);
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      border-top: 4px solid var(--gold);
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .modal-body {
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy-dark);
+      color: var(--white);
+      padding: 12px 18px;
+      border-radius: 8px;
+      border-left: 4px solid var(--gold);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      font-size: 0.9rem;
+      z-index: 1100;
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    /* =========================================
+       RESPONSIVE
+       ========================================= */
+    @media (max-width: 860px) {
+      .exam-layout {
+        grid-template-columns: 1fr;
+      }
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 20px 16px;
+      }
+      .hero-title {
+        font-size: 1.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER UTAMA -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo-box" title="Logo SMA Negeri 29 Maluku Tengah">
+          <!-- Placeholder Logo SVG (Bisa diganti tag <img> lokal) -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0b2545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z" fill="#f0d77b" stroke="#0b2545"/>
+            <path d="M8 10h8M8 14h5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>SMA NEGERI 29 MALUKU TENGAH</h1>
+          <p>ASAS Sejarah • Wilda Hayoto, S.Pd.</p>
+        </div>
+      </div>
+
+      <div id="headerTimer" class="timer-badge">
+        <span>Sisa Waktu:</span>
+        <span id="timerText">90:00</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- 1. HALAMAN PEMBUKA -->
+    <section id="view-welcome" class="view active">
+      <div class="card hero-box">
+        <div class="hero-logo">
+          <!-- Ganti SVG ini dengan <img src="logo.png" alt="Logo" style="width:100%;height:100%;object-fit:contain;"> jika punya file logo lokal -->
+          <svg viewBox="0 0 64 64" width="56" height="56">
+            <path d="M32 6L10 16v16c0 14 9.4 26.8 22 30 12.6-3.2 22-16 22-30V16L32 6z" fill="#0b2545" stroke="#d4af37" stroke-width="3"/>
+            <path d="M22 26h20v4H22zM24 34h16v3H24zM26 41h12v3H26z" fill="#f0d77b"/>
+          </svg>
+        </div>
+        <h2 class="hero-title">ASESMEN SUMATIF AKHIR SEMESTER</h2>
+        <p class="hero-subtitle">Mata Pelajaran: Sejarah (Berbasis Web Offline)</p>
+
+        <div class="info-grid">
+          <div class="info-item">
+            <small>Sekolah</small>
+            <strong>SMA Negeri 29 Maluku Tengah</strong>
+          </div>
+          <div class="info-item">
+            <small>Guru Mata Pelajaran</small>
+            <strong>Wilda Hayoto, S.Pd.</strong>
+          </div>
+          <div class="info-item">
+            <small>Jumlah Soal</small>
+            <strong>20 Soal (15 PG, 5 Essay)</strong>
+          </div>
+          <div class="info-item">
+            <small>Waktu Pengerjaan</small>
+            <strong>90 Menit</strong>
+          </div>
+        </div>
+
+        <div class="alert-box alert-info" style="max-width:780px; margin:0 auto; text-align:left;">
+          <strong>Catatan Mode Offline:</strong> Aplikasi ini berjalan 100% tanpa koneksi internet. Jawaban tersimpan otomatis pada perangkat &amp; browser ini (LocalStorage). Setelah selesai, siswa dapat mengunduh file hasil ujian (<code>.json</code>) untuk diserahkan kepada guru.
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="goToView('view-identity')">Mulai Sebagai Peserta Didik</button>
+          <button class="btn btn-gold" onclick="openTeacherLogin()">Halaman Khusus Guru</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HALAMAN IDENTITAS PESERTA DIDIK -->
+    <section id="view-identity" class="view">
+      <div class="card" style="max-width:600px; margin:0 auto;">
+        <div class="card-header">
+          <h2 class="card-title">Identitas Peserta Didik</h2>
+          <span class="badge badge-navy">Langkah 1 dari 2</span>
+        </div>
+
+        <form id="identityForm">
+          <div class="form-group">
+            <label class="form-label" for="studentName">Nama Lengkap</label>
+            <input type="text" id="studentName" class="form-control" placeholder="Masukkan nama lengkap Anda" required>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="studentClass">Kelas</label>
+              <input type="text" id="studentClass" class="form-control" placeholder="Contoh: X-A" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="studentNumber">Nomor Absen</label>
+              <input type="number" id="studentNumber" class="form-control" min="1" max="100" placeholder="Contoh: 12" required>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; gap:12px; margin-top:24px;">
+            <button type="button" class="btn btn-outline" onclick="goToView('view-welcome')">Kembali</button>
+            <button type="submit" class="btn btn-primary">Lanjut ke Petunjuk</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. HALAMAN PETUNJUK PENGERJAAN -->
+    <section id="view-instructions" class="view">
+      <div class="card" style="max-width:720px; margin:0 auto;">
+        <div class="card-header">
+          <h2 class="card-title">Petunjuk Pengerjaan ASAS</h2>
+          <span class="badge badge-gold">90 Menit</span>
+        </div>
+
+        <div id="studentPreviewBox" class="alert-box alert-info"></div>
+
+        <ol style="padding-left:20px; display:flex; flex-direction:column; gap:10px; margin:18px 0; font-size:0.98rem;">
+          <li>Bacalah setiap soal dengan teliti sebelum memilih atau menuliskan jawaban.</li>
+          <li>Pilih <strong>satu jawaban paling tepat</strong> (A, B, C, atau D) untuk 15 soal pilihan ganda.</li>
+          <li>Jawablah 5 soal essay secara jelas, lengkap, dan menggunakan bahasa Anda sendiri.</li>
+          <li>Gunakan panel navigasi nomor 1–20 untuk berpindah soal dan memantau soal yang belum dijawab.</li>
+          <li>Jawaban akan <strong>tersimpan otomatis</strong> di perangkat ini selama ujian berlangsung.</li>
+          <li>Periksa kembali seluruh jawaban sebelum menekan tombol <strong>Kirim Jawaban</strong>.</li>
+          <li>Kerjakan soal secara mandiri dan jujur.</li>
+        </ol>
+
+        <div style="display:flex; justify-content:space-between; gap:12px; margin-top:24px;">
+          <button type="button" class="btn btn-outline" onclick="goToView('view-identity')">Ubah Identitas</button>
+          <button type="button" class="btn btn-primary" onclick="startExam()">Mulai Mengerjakan Soal</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HALAMAN PENGERJAAN SOAL -->
+    <section id="view-exam" class="view">
+      <div class="exam-layout">
+        <!-- Panel Soal -->
+        <div class="card">
+          <div class="question-meta">
+            <div>
+              <span id="qNumberBadge" class="badge badge-navy">Soal 1 / 20</span>
+              <span id="qTypeBadge" class="badge badge-gold">Pilihan Ganda</span>
+            </div>
+            <span id="qSaveStatus" style="font-size:0.82rem; color:var(--success); font-weight:600;">Tersimpan otomatis</span>
+          </div>
+
+          <div id="questionContent"></div>
+
+          <div class="exam-nav-buttons">
+            <button id="prevBtn" class="btn btn-outline" onclick="changeQuestion(-1)">Sebelumnya</button>
+            <div style="display:flex; gap:10px;">
+              <button id="nextBtn" class="btn btn-primary" onclick="changeQuestion(1)">Berikutnya</button>
+              <button id="finishBtn" class="btn btn-gold" onclick="confirmSubmitExam()" style="display:none;">Kirim Jawaban</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Navigasi Nomor -->
+        <aside class="card">
+          <div style="font-weight:700; color:var(--navy); margin-bottom:4px;">Navigasi Soal</div>
+          <div id="progressText" style="font-size:0.85rem; color:var(--text-muted); margin-bottom:10px;">0 dari 20 terjawab</div>
+          <div id="numberGrid" class="number-grid"></div>
+
+          <div class="legend">
+            <span><i class="dot" style="background:var(--navy);"></i> Sudah dijawab</span>
+            <span><i class="dot" style="background:var(--white); border:1.5px solid var(--border);"></i> Belum dijawab</span>
+            <span><i class="dot" style="background:var(--white); border:2px solid var(--gold);"></i> Soal aktif</span>
+          </div>
+
+          <button class="btn btn-gold btn-block btn-sm" style="margin-top:18px;" onclick="confirmSubmitExam()">Selesai &amp; Kirim Jawaban</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 5. HALAMAN HASIL SISWA -->
+    <section id="view-result" class="view">
+      <div class="card" style="max-width:780px; margin:0 auto;">
+        <div class="card-header">
+          <h2 class="card-title">Ringkasan Hasil Asesmen</h2>
+          <span id="resultStatusBadge" class="badge badge-gold">Menunggu Penilaian Guru</span>
+        </div>
+
+        <div id="resultStudentInfo" class="alert-box alert-info"></div>
+
+        <div class="grid-3" style="margin:20px 0;">
+          <div class="score-highlight">
+            <div style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">PG Benar</div>
+            <div id="resPgCorrect" class="score-big">0 / 15</div>
+          </div>
+          <div class="score-highlight">
+            <div style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Nilai Pilihan Ganda</div>
+            <div id="resPgScore" class="score-big">0</div>
+          </div>
+          <div class="score-highlight">
+            <div style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Nilai Akhir</div>
+            <div id="resFinalScore" class="score-big">-</div>
+          </div>
+        </div>
+
+        <div class="alert-box alert-warning">
+          <strong>Penting (Pengumpulan Hasil Offline):</strong> Nilai essay (maks. 40 poin) akan dinilai secara manual oleh guru. Silakan tekan tombol <strong>Unduh File Hasil (.json)</strong> di bawah ini dan kirimkan file tersebut kepada Ibu Wilda Hayoto, S.Pd. (melalui Bluetooth, kabel data, atau flashdisk).
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:20px;">
+          <button class="btn btn-primary" onclick="exportCurrentStudentJSON()">Unduh File Hasil (.json)</button>
+          <button class="btn btn-outline" onclick="goToView('view-welcome')">Kembali ke Halaman Awal</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. HALAMAN KHUSUS GURU -->
+    <section id="view-teacher" class="view">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Panel Khusus Guru</h2>
+            <p style="font-size:0.88rem; color:var(--text-muted);">Kelola hasil peserta, penilaian essay berbasis rubrik, impor/ekspor data offline.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="triggerImportJSON()">Impor Hasil Siswa (.json)</button>
+            <button class="btn btn-success btn-sm" onclick="exportTeacherCSV()">Unduh CSV (Excel)</button>
+            <button class="btn btn-outline btn-sm" onclick="goToView('view-welcome')">Keluar</button>
+            <input type="file" id="importJsonInput" accept=".json" style="display:none;" onchange="handleImportJSON(event)">
+          </div>
+        </div>
+
+        <div class="alert-box alert-info">
+          <strong>Catatan Penyimpanan Offline:</strong> Daftar di bawah menampilkan peserta yang tersimpan di browser ini serta data yang Ibu impor dari file <code>.json</code> perangkat siswa.
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Lengkap</th>
+                <th>Kelas</th>
+                <th>Absen</th>
+                <th>PG Benar</th>
+                <th>Nilai PG (60)</th>
+                <th>Nilai Essay (40)</th>
+                <th>Nilai Akhir (100)</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="teacherTableBody">
+              <tr>
+                <td colspan="10" style="text-align:center; color:var(--text-muted); padding:24px;">Belum ada data peserta.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Detail Penilaian Essay -->
+      <div id="teacherDetailCard" class="card" style="display:none;">
+        <div class="card-header">
+          <div>
+            <h3 id="detailStudentName" class="card-title">Penilaian Siswa</h3>
+            <p id="detailStudentMeta" style="font-size:0.88rem; color:var(--text-muted);"></p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="closeTeacherDetail()">Tutup Detail</button>
+        </div>
+
+        <div id="teacherPgReview" style="margin-bottom:24px;"></div>
+        <h4 style="color:var(--navy); margin-bottom:12px;">Penilaian Manual Soal Essay (Maks. 8 poin per soal)</h4>
+        <div id="teacherEssayReview"></div>
+
+        <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:20px;">
+          <button class="btn btn-outline" onclick="closeTeacherDetail()">Batal</button>
+          <button class="btn btn-primary" onclick="saveEssayGrades()">Simpan Nilai Essay &amp; Hitung Nilai Akhir</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    &copy; 2026 SMA Negeri 29 Maluku Tengah • Asesmen Sumatif Akhir Semester Sejarah (Offline Web App)
+  </footer>
+
+  <!-- MODAL KUSTOM -->
+  <div id="customModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 id="modalTitle" class="modal-title">Konfirmasi</h3>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalActions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFIKASI -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* =====================================================================
+       DATA SOAL ASAS SEJARAH (TEPAT 20 SOAL: 15 PG + 5 ESSAY)
+       Fokus 100% pada 2 Tujuan Pembelajaran:
+       1. Pengertian sejarah
+       2. Konsep manusia, ruang, dan waktu dalam ilmu sejarah
+       ===================================================================== */
+    const QUESTIONS = [
+      // --- PILIHAN GANDA: PENGERTIAN SEJARAH (5 SOAL) ---
+      {
+        id: 1,
+        type: 'pg',
+        topic: 'Pengertian Sejarah',
+        text: 'Secara etimologis, kata sejarah berasal dari bahasa Arab "syajaratun" yang berarti pohon. Makna filosofis dari perumpamaan pohon dalam ilmu sejarah adalah...',
+        options: [
+          'Sejarah selalu terjadi di lingkungan hutan dan alam terbuka',
+          'Peristiwa sejarah saling berakar, tumbuh, dan berkesinambungan dari masa lalu ke masa kini',
+          'Sejarah hanya mencatat peristiwa besar yang terjadi sekali dalam setahun',
+          'Ilmu sejarah sama dengan ilmu botani yang mempelajari tumbuhan'
+        ],
+        answer: 1
+      },
+      {
+        id: 2,
+        type: 'pg',
+        topic: 'Pengertian Sejarah',
+        text: 'Sejarah dipahami sebagai "peristiwa", "kisah", dan "ilmu". Pernyataan berikut yang paling tepat menggambarkan sejarah sebagai ilmu adalah...',
+        options: [
+          'Cerita rakyat yang diwariskan secara lisan tanpa bukti',
+          'Peristiwa masa lalu yang terjadi begitu saja tanpa bisa dipelajari',
+          'Pengetahuan masa lalu yang disusun secara sistematis, objektif, dan memiliki metode penelitian',
+          'Kumpulan mitos yang dibuat untuk menghibur masyarakat'
+        ],
+        answer: 2
+      },
+      {
+        id: 3,
+        type: 'pg',
+        topic: 'Pengertian Sejarah',
+        text: 'Dalam pengertian sejarah sebagai peristiwa (histoire-realite), salah satu ciri utamanya adalah bersifat "einmalig", yang artinya...',
+        options: [
+          'Dapat diulang kembali persis seperti semula di masa depan',
+          'Hanya terjadi satu kali dan tidak dapat terulang persis sama',
+          'Selalu ditulis ulang oleh orang yang berbeda-beda',
+          'Tidak memiliki hubungan dengan kehidupan masa kini'
+        ],
+        answer: 1
+      },
+      {
+        id: 4,
+        type: 'pg',
+        topic: 'Pengertian Sejarah',
+        text: 'Perhatikan contoh berikut: Seorang sejarawan membaca arsip dan menuliskan kembali sebuah peristiwa masa lalu ke dalam buku. Kegiatan tersebut menunjukkan pengertian sejarah sebagai...',
+        options: [
+          'Sejarah sebagai peristiwa',
+          'Sejarah sebagai kisah',
+          'Sejarah sebagai seni',
+          'Sejarah sebagai mitos'
+        ],
+        answer: 1
+      },
+      {
+        id: 5,
+        type: 'pg',
+        topic: 'Pengertian Sejarah',
+        text: 'Mengapa tidak semua peristiwa di masa lalu dapat dikategorikan sebagai peristiwa sejarah?',
+        options: [
+          'Karena peristiwa sejarah harus memiliki pengaruh besar dan bermakna bagi kehidupan masyarakat',
+          'Karena peristiwa sejarah hanya terjadi di luar negeri',
+          'Karena sejarah hanya mencatat kegiatan para pemimpin saja',
+          'Karena peristiwa biasa tidak mungkin terjadi di masa lalu'
+        ],
+        answer: 0
+      },
+
+      // --- PILIHAN GANDA: KONSEP MANUSIA (3 SOAL) ---
+      {
+        id: 6,
+        type: 'pg',
+        topic: 'Konsep Manusia',
+        text: 'Dalam ilmu sejarah, manusia memiliki kedudukan ganda, yaitu sebagai objek sekaligus subjek sejarah. Arti dari manusia sebagai subjek sejarah adalah...',
+        options: [
+          'Manusia hanya menjadi penonton dari peristiwa masa lalu',
+          'Manusia berperan sebagai pelaku sekaligus penentu terjadinya peristiwa sejarah',
+          'Manusia tidak dapat memengaruhi perubahan di masyarakat',
+          'Manusia selalu diceritakan sebagai tokoh khayalan'
+        ],
+        answer: 1
+      },
+      {
+        id: 7,
+        type: 'pg',
+        topic: 'Konsep Manusia',
+        text: 'Sejarah hanya mempelajari aktivitas manusia dalam masyarakat, bukan aktivitas makhluk hidup lain atau benda mati semata. Hal ini menunjukkan bahwa...',
+        options: [
+          'Sejarah dan biologi memiliki objek kajian yang persis sama',
+          'Manusia adalah pusat atau aktor utama dalam setiap kajian ilmu sejarah',
+          'Alam sama sekali tidak pernah memengaruhi kehidupan manusia',
+          'Peristiwa alam selalu lebih penting daripada aktivitas manusia'
+        ],
+        answer: 1
+      },
+      {
+        id: 8,
+        type: 'pg',
+        topic: 'Konsep Manusia',
+        text: 'Manusia sebagai objek sejarah berarti...',
+        options: [
+          'Manusia adalah pihak yang dikaji, diteliti, dan diceritakan dalam peristiwa sejarah',
+          'Manusia dapat mengubah masa lalu sesuka hati',
+          'Manusia tidak memiliki kesadaran terhadap waktu',
+          'Manusia hidup terpisah dari ruang lingkup sosialnya'
+        ],
+        answer: 0
+      },
+
+      // --- PILIHAN GANDA: KONSEP RUANG (3 SOAL) ---
+      {
+        id: 9,
+        type: 'pg',
+        topic: 'Konsep Ruang',
+        text: 'Konsep ruang (dimensi spasial) dalam ilmu sejarah merujuk pada...',
+        options: [
+          'Lamanya suatu peristiwa berlangsung dari awal hingga akhir',
+          'Tempat atau lokasi geografis terjadinya suatu peristiwa sejarah',
+          'Perasaan senang atau sedih yang dirasakan oleh pelaku sejarah',
+          'Jumlah saksi mata yang melihat sebuah kejadian'
+        ],
+        answer: 1
+      },
+      {
+        id: 10,
+        type: 'pg',
+        topic: 'Konsep Ruang',
+        text: 'Kegunaan utama memahami konsep ruang dalam mempelajari suatu peristiwa sejarah adalah...',
+        options: [
+          'Menghafalkan tanggal lahir semua tokoh secara berurutan',
+          'Membatasi dan memperjelas konteks lokasi serta kondisi lingkungan tempat peristiwa berlangsung',
+          'Menghilangkan peran manusia dari sebuah cerita sejarah',
+          'Membuat peristiwa sejarah dapat terjadi di masa depan'
+        ],
+        answer: 1
+      },
+      {
+        id: 11,
+        type: 'pg',
+        topic: 'Konsep Ruang',
+        text: 'Ketika seorang siswa meneliti perubahan aktivitas perdagangan di lingkungan pasar tradisional di daerah tempat tinggalnya, maka "pasar tradisional" tersebut dalam ilmu sejarah berkedudukan sebagai konsep...',
+        options: [
+          'Waktu',
+          'Manusia',
+          'Ruang',
+          'Kronologi'
+        ],
+        answer: 2
+      },
+
+      // --- PILIHAN GANDA: KONSEP WAKTU (2 SOAL) ---
+      {
+        id: 12,
+        type: 'pg',
+        topic: 'Konsep Waktu',
+        text: 'Konsep waktu dalam ilmu sejarah mencakup empat aspek utama yang saling berkaitan, yaitu...',
+        options: [
+          'Perkembangan, keberlanjutan, pengulangan, dan perubahan',
+          'Awal, tengah, klimaks, dan penutup',
+          'Geografi, ekonomi, sosial, dan budaya',
+          'Lokal, nasional, regional, dan internasional'
+        ],
+        answer: 0
+      },
+      {
+        id: 13,
+        type: 'pg',
+        topic: 'Konsep Waktu',
+        text: 'Masyarakat yang terus mempertahankan tradisi gotong royong dari generasi ke generasi hingga saat ini merupakan contoh nyata dari aspek waktu yang disebut...',
+        options: [
+          'Perubahan',
+          'Keberlanjutan (kontinuitas)',
+          'Keterputusan',
+          'Kekosongan sejarah'
+        ],
+        answer: 1
+      },
+
+      // --- PILIHAN GANDA: HUBUNGAN MANUSIA, RUANG, DAN WAKTU (2 SOAL) ---
+      {
+        id: 14,
+        type: 'pg',
+        topic: 'Hubungan Manusia, Ruang, dan Waktu',
+        text: 'Manusia, ruang, dan waktu merupakan tiga unsur yang tidak dapat dipisahkan dalam sejarah. Pernyataan berikut yang paling tepat menjelaskan keterkaitan ketiganya adalah...',
+        options: [
+          'Sejarah tetap bisa terjadi meskipun tidak ada manusia dan tidak ada tempatnya',
+          'Setiap peristiwa sejarah selalu dilakukan oleh manusia, terjadi di suatu tempat tertentu, dan berlangsung pada masa tertentu',
+          'Konsep ruang dapat menggantikan fungsi manusia dalam sejarah',
+          'Waktu hanya diperlukan untuk peristiwa masa depan, bukan masa lalu'
+        ],
+        answer: 1
+      },
+      {
+        id: 15,
+        type: 'pg',
+        topic: 'Hubungan Manusia, Ruang, dan Waktu',
+        text: 'Jika sebuah catatan masa lalu hanya menyebutkan nama tempat dan tanggal kejadian tanpa menjelaskan siapa yang melakukannya dan aktivitas apa yang terjadi, maka catatan tersebut belum lengkap secara historis karena...',
+        options: [
+          'Kehilangan unsur manusia sebagai pelaku sejarah',
+          'Tidak memiliki peta berwarna yang menarik',
+          'Tidak ditulis dalam bahasa asing',
+          'Menggunakan kalimat yang terlalu pendek'
+        ],
+        answer: 0
+      },
+
+      // --- ESSAY (5 SOAL) ---
+      {
+        id: 16,
+        type: 'essay',
+        topic: 'Pengertian Sejarah',
+        text: 'Jelaskan pengertian sejarah menggunakan bahasa Anda sendiri! Mengapa sejarah tidak hanya sekadar cerita masa lalu, tetapi juga dipelajari sebagai ilmu?',
+        answerKey: 'Sejarah adalah kajian tentang peristiwa masa lalu yang berkaitan dengan kehidupan manusia dan bersifat bermakna. Sejarah disebut sebagai ilmu karena disusun secara sistematis, berdasarkan bukti/fakta, objektif, dan menggunakan metode penelitian ilmiah.',
+        rubric: 'Skor 8: Menjelaskan definisi sejarah dengan tepat & alasan sejarah sebagai ilmu lengkap (sistematis, bukti, metode). Skor 5-7: Menjelaskan definisi cukup tepat namun alasan sebagai ilmu kurang lengkap. Skor 1-4: Jawaban sangat singkat atau kurang tepat. Skor 0: Tidak menjawab.'
+      },
+      {
+        id: 17,
+        type: 'essay',
+        topic: 'Konsep Manusia',
+        text: 'Dalam ilmu sejarah, manusia disebut sebagai subjek sekaligus objek sejarah. Jelaskan apa maksud dari kedua peran tersebut beserta satu contoh sederhana!',
+        answerKey: 'Subjek sejarah berarti manusia adalah pelaku/pencipta peristiwa sejarah. Objek sejarah berarti manusia adalah pihak yang dikaji atau diceritakan dalam sejarah. Contoh: siswa yang melaksanakan kegiatan sekolah (subjek) lalu kegiatan tersebut dicatat dan dipelajari di kemudian hari (objek).',
+        rubric: 'Skor 8: Membedakan subjek dan objek dengan benar serta memberi contoh yang relevan. Skor 5-7: Membedakan keduanya dengan benar tanpa contoh atau contoh kurang tepat. Skor 1-4: Hanya menjelaskan salah satu peran. Skor 0: Tidak menjawab.'
+      },
+      {
+        id: 18,
+        type: 'essay',
+        topic: 'Konsep Ruang',
+        text: 'Mengapa konsep ruang sangat penting dalam memahami sebuah peristiwa sejarah? Jelaskan pendapat Anda!',
+        answerKey: 'Konsep ruang menunjukkan tempat/lokasi peristiwa terjadi sehingga membatasi cakupan kajian sejarah, memperjelas konteks geografis dan kondisi lingkungan, serta memudahkan kita membandingkan peristiwa di satu tempat dengan tempat lain.',
+        rubric: 'Skor 8: Menjelaskan minimal 2 alasan kuat pentingnya konsep ruang (lokasi, konteks lingkungan, batasan kajian). Skor 5-7: Menjelaskan 1 alasan dengan jelas. Skor 1-4: Jawaban terlalu umum. Skor 0: Tidak menjawab.'
+      },
+      {
+        id: 19,
+        type: 'essay',
+        topic: 'Konsep Waktu',
+        text: 'Jelaskan perbedaan antara konsep "perubahan" dan "keberlanjutan" dalam ilmu sejarah! Berikan masing-masing satu contoh dari kehidupan sehari-hari!',
+        answerKey: 'Perubahan adalah keadaan ketika masyarakat mengalami pergeseran atau perbedaan dari kondisi sebelumnya (contoh: cara berkomunikasi dari surat ke pesan digital). Keberlanjutan adalah kondisi yang tetap bertahan dari masa lalu hingga kini (contoh: tradisi gotong royong di lingkungan masyarakat).',
+        rubric: 'Skor 8: Membedakan perubahan dan keberlanjutan dengan tepat serta memberikan contoh relevan untuk keduanya. Skor 5-7: Definisi tepat tetapi hanya satu contoh yang sesuai. Skor 1-4: Definisi kurang tepat atau tanpa contoh. Skor 0: Tidak menjawab.'
+      },
+      {
+        id: 20,
+        type: 'essay',
+        topic: 'Hubungan Manusia, Ruang, dan Waktu',
+        text: 'Buatlah satu contoh peristiwa sederhana di lingkungan sekolah atau masyarakat, lalu identifikasi mana yang termasuk unsur manusia, ruang, dan waktu dari peristiwa tersebut!',
+        answerKey: 'Contoh bebas namun logis. Misal: Upacara bendera hari Senin di lapangan sekolah yang diikuti oleh siswa dan guru. Unsur manusia: siswa dan guru. Unsur ruang: lapangan sekolah. Unsur waktu: hari Senin pagi (atau tanggal/tahun tertentu).',
+        rubric: 'Skor 8: Memberi contoh peristiwa logis dan mengidentifikasi ketiga unsur (manusia, ruang, waktu) dengan benar. Skor 5-7: Contoh logis namun hanya 2 unsur yang tepat. Skor 1-4: Hanya 1 unsur yang tepat. Skor 0: Tidak menjawab.'
+      }
+    ];
+
+    /* =====================================================================
+       STATE & KONFIGURASI LOCALSTORAGE
+       ===================================================================== */
+    const STORAGE_KEY_ACTIVE = 'asas_sejarah_active_session_v1';
+    const STORAGE_KEY_RESULTS = 'asas_sejarah_results_v1';
+    const TEACHER_PIN = '2905'; // PIN sederhana untuk akses halaman guru offline
+
+    const EXAM_DURATION_SECONDS = 90 * 60; // 90 menit
+    const PG_POINT = 4;
+    const ESSAY_MAX_POINT = 8;
+
+    let currentSession = null;
+    let currentQuestionIndex = 0;
+    let timerInterval = null;
+    let activeGradingId = null;
+
+    /* =====================================================================
+       UTILITAS UI (TOAST, MODAL, NAVIGASI)
+       ===================================================================== */
+    function goToView(viewId) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(viewId).classList.add('active');
+      const timerBadge = document.getElementById('headerTimer');
+      timerBadge.style.display = (viewId === 'view-exam') ? 'inline-flex' : 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    function showModal({ title, body, buttons }) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = body;
+      const actions = document.getElementById('modalActions');
+      actions.innerHTML = '';
+      buttons.forEach(btn => {
+        const el = document.createElement('button');
+        el.className = 'btn btn-sm ' + (btn.className || 'btn-primary');
+        el.textContent = btn.label;
+        el.onclick = () => {
+          closeModal();
+          if (btn.onClick) btn.onClick();
+        };
+        actions.appendChild(el);
+      });
+      document.getElementById('customModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('customModal').classList.remove('open');
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text || '';
+      return div.innerHTML;
+    }
+
+    /* =====================================================================
+       STORAGE HELPERS
+       ===================================================================== */
+    function getAllResults() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_RESULTS)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveAllResults(list) {
+      localStorage.setItem(STORAGE_KEY_RESULTS, JSON.stringify(list));
+    }
+
+    function saveActiveSession() {
+      if (currentSession) {
+        localStorage.setItem(STORAGE_KEY_ACTIVE, JSON.stringify(currentSession));
+      }
+    }
+
+    /* =====================================================================
+       ALUR IDENTITAS & PETUNJUK
+       ===================================================================== */
+    document.getElementById('identityForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('studentName').value.trim();
+      const studentClass = document.getElementById('studentClass').value.trim();
+      const number = document.getElementById('studentNumber').value.trim();
+
+      if (!name || !studentClass || !number) return;
+
+      currentSession = {
+        id: 'STD-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        name,
+        studentClass,
+        number,
+        answers: {},
+        remainingSeconds: EXAM_DURATION_SECONDS,
+        startedAt: new Date().toISOString(),
+        submittedAt: null
+      };
+
+      saveActiveSession();
+
+      document.getElementById('studentPreviewBox').innerHTML = `
+        <strong>Peserta:</strong> ${escapeHtml(name)} &nbsp;|&nbsp;
+        <strong>Kelas:</strong> ${escapeHtml(studentClass)} &nbsp;|&nbsp;
+        <strong>No. Absen:</strong> ${escapeHtml(number)}
+      `;
+      goToView('view-instructions');
+    });
+
+    /* =====================================================================
+       ALUR UJIAN & TIMER
+       ===================================================================== */
+    function startExam() {
+      currentQuestionIndex = 0;
+      renderNumberGrid();
+      renderQuestion();
+      startTimer();
+      goToView('view-exam');
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        if (!currentSession) {
+          clearInterval(timerInterval);
+          return;
+        }
+        currentSession.remainingSeconds--;
+        if (currentSession.remainingSeconds % 5 === 0) {
+          saveActiveSession();
+        }
+        updateTimerDisplay();
+
+        if (currentSession.remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const sec = Math.max(0, currentSession.remainingSeconds);
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      document.getElementById('timerText').textContent = `${m}:${s}`;
+      const badge = document.getElementById('headerTimer');
+      if (sec <= 300) badge.classList.add('urgent');
+      else badge.classList.remove('urgent');
+    }
+
+    function renderNumberGrid() {
+      const grid = document.getElementById('numberGrid');
+      grid.innerHTML = '';
+      let answeredCount = 0;
+
+      QUESTIONS.forEach((q, idx) => {
+        const val = currentSession.answers[q.id];
+        const isAnswered = (q.type === 'pg') ? (val !== undefined && val !== null) : (val && val.trim().length > 0);
+        if (isAnswered) answeredCount++;
+
+        const btn = document.createElement('button');
+        btn.className = 'num-btn';
+        if (isAnswered) btn.classList.add('answered');
+        if (idx === currentQuestionIndex) btn.classList.add('active');
+        btn.textContent = idx + 1;
+        btn.onclick = () => {
+          currentQuestionIndex = idx;
+          renderQuestion();
+          renderNumberGrid();
+        };
+        grid.appendChild(btn);
+      });
+
+      document.getElementById('progressText').textContent = `${answeredCount} dari ${QUESTIONS.length} terjawab`;
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentQuestionIndex];
+      document.getElementById('qNumberBadge').textContent = `Soal ${currentQuestionIndex + 1} / ${QUESTIONS.length}`;
+      document.getElementById('qTypeBadge').textContent = q.type === 'pg' ? `Pilihan Ganda • ${q.topic}` : `Essay • ${q.topic}`;
+
+      const container = document.getElementById('questionContent');
+      const currentVal = currentSession.answers[q.id];
+
+      if (q.type === 'pg') {
+        const letters = ['A', 'B', 'C', 'D'];
+        let html = `<p class="question-text">${escapeHtml(q.text)}</p><div class="options-list">`;
+        q.options.forEach((opt, idx) => {
+          const selected = currentVal === idx ? 'selected' : '';
+          html += `
+            <label class="option-label ${selected}" onclick="selectPgAnswer(${q.id}, ${idx})">
+              <span class="option-letter">${letters[idx]}</span>
+              <span class="option-text">${escapeHtml(opt)}</span>
+            </label>
+          `;
+        });
+        html += '</div>';
+        container.innerHTML = html;
+      } else {
+        container.innerHTML = `
+          <p class="question-text">${escapeHtml(q.text)}</p>
+          <div class="form-group">
+            <label class="form-label" for="essayInput">Jawaban Anda:</label>
+            <textarea id="essayInput" class="form-control" placeholder="Tuliskan jawaban Anda secara jelas dan lengkap di sini...">${escapeHtml(currentVal || '')}</textarea>
+          </div>
+        `;
+        document.getElementById('essayInput').addEventListener('input', function() {
+          currentSession.answers[q.id] = this.value;
+          saveActiveSession();
+          renderNumberGrid();
+          document.getElementById('qSaveStatus').textContent = 'Tersimpan otomatis';
+        });
+      }
+
+      document.getElementById('prevBtn').disabled = (currentQuestionIndex === 0);
+      const isLast = (currentQuestionIndex === QUESTIONS.length - 1);
+      document.getElementById('nextBtn').style.display = isLast ? 'none' : 'inline-flex';
+      document.getElementById('finishBtn').style.display = isLast ? 'inline-flex' : 'none';
+    }
+
+    function selectPgAnswer(questionId, optionIdx) {
+      currentSession.answers[questionId] = optionIdx;
+      saveActiveSession();
+      renderQuestion();
+      renderNumberGrid();
+    }
+
+    function changeQuestion(delta) {
+      const next = currentQuestionIndex + delta;
+      if (next >= 0 && next < QUESTIONS.length) {
+        currentQuestionIndex = next;
+        renderQuestion();
+        renderNumberGrid();
+      }
+    }
+
+    /* =====================================================================
+       PENGIRIMAN JAWABAN & HASIL
+       ===================================================================== */
+    function confirmSubmitExam() {
+      const unanswered = QUESTIONS.filter(q => {
+        const val = currentSession.answers[q.id];
+        return q.type === 'pg' ? (val === undefined || val === null) : (!val || !val.trim());
+      }).length;
+
+      const warnText = unanswered > 0
+        ? `<p style="color:var(--danger); margin-top:8px;"><strong>Perhatian:</strong> Masih ada ${unanswered} soal yang belum dijawab.</p>`
+        : `<p style="color:var(--success); margin-top:8px;">Semua soal sudah terisi.</p>`;
+
+      showModal({
+        title: 'Konfirmasi Pengiriman Jawaban',
+        body: `<p>Apakah Anda yakin ingin mengakhiri ujian dan mengirim jawaban? Jawaban yang sudah dikirim <strong>tidak dapat diubah lagi</strong>.</p>${warnText}`,
+        buttons: [
+          { label: 'Batal', className: 'btn-outline' },
+          { label: 'Ya, Kirim Jawaban', className: 'btn-gold', onClick: () => submitExam(false) }
+        ]
+      });
+    }
+
+    function submitExam(isTimeout) {
+      clearInterval(timerInterval);
+      let pgCorrect = 0;
+      QUESTIONS.forEach(q => {
+        if (q.type === 'pg' && currentSession.answers[q.id] === q.answer) {
+          pgCorrect++;
+        }
+      });
+
+      const pgScore = pgCorrect * PG_POINT;
+      const resultRecord = {
+        id: currentSession.id,
+        name: currentSession.name,
+        studentClass: currentSession.studentClass,
+        number: currentSession.number,
+        answers: currentSession.answers,
+        pgCorrect,
+        pgScore,
+        essayScores: {},
+        essayTotal: null,
+        finalScore: null,
+        status: 'Menunggu Penilaian Guru',
+        submittedAt: new Date().toISOString()
+      };
+
+      const all = getAllResults();
+      all.push(resultRecord);
+      saveAllResults(all);
+      localStorage.removeItem(STORAGE_KEY_ACTIVE);
+
+      currentSession = resultRecord;
+      showStudentResult(resultRecord);
+      goToView('view-result');
+      if (isTimeout) showToast('Waktu habis! Jawaban Anda dikirim otomatis.');
+    }
+
+    function showStudentResult(rec) {
+      document.getElementById('resultStudentInfo').innerHTML = `
+        <strong>Nama:</strong> ${escapeHtml(rec.name)} &nbsp;|&nbsp;
+        <strong>Kelas:</strong> ${escapeHtml(rec.studentClass)} &nbsp;|&nbsp;
+        <strong>No. Absen:</strong> ${escapeHtml(rec.number)}
+      `;
+      document.getElementById('resPgCorrect').textContent = `${rec.pgCorrect} / 15`;
+      document.getElementById('resPgScore').textContent = rec.pgScore;
+      document.getElementById('resFinalScore').textContent = rec.finalScore !== null ? rec.finalScore : 'Menunggu';
+      const badge = document.getElementById('resultStatusBadge');
+      badge.textContent = rec.status;
+      badge.className = 'badge ' + (rec.finalScore !== null ? 'badge-success' : 'badge-gold');
+    }
+
+    function exportCurrentStudentJSON() {
+      if (!currentSession) return;
+      const blob = new Blob([JSON.stringify([currentSession], null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeName = currentSession.name.replace(/[^a-zA-Z0-9]/g, '_');
+      a.href = url;
+      a.download = `Hasil_ASAS_Sejarah_${currentSession.studentClass}_${safeName}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('File hasil (.json) berhasil diunduh.');
+    }
+
+    /* =====================================================================
+       HALAMAN KHUSUS GURU
+       ===================================================================== */
+    function openTeacherLogin() {
+      showModal({
+        title: 'Akses Halaman Guru',
+        body: `
+          <p style="margin-bottom:10px;">Masukkan PIN Guru untuk membuka panel penilaian (PIN default: <strong>2905</strong>).</p>
+          <input type="password" id="teacherPinInput" class="form-control" placeholder="Masukkan PIN">
+        `,
+        buttons: [
+          { label: 'Batal', className: 'btn-outline' },
+          {
+            label: 'Masuk',
+            className: 'btn-primary',
+            onClick: () => {
+              const pin = document.getElementById('teacherPinInput').value;
+              if (pin === TEACHER_PIN) {
+                renderTeacherTable();
+                goToView('view-teacher');
+              } else {
+                showToast('PIN salah. Silakan coba lagi.');
+              }
+            }
+          }
+        ]
+      });
+    }
+
+    function renderTeacherTable() {
+      const tbody = document.getElementById('teacherTableBody');
+      const results = getAllResults();
+
+      if (results.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; color:var(--text-muted); padding:24px;">Belum ada data peserta. Silakan impor file .json dari siswa.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = results.map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td><strong>${escapeHtml(r.name)}</strong></td>
+          <td>${escapeHtml(r.studentClass)}</td>
+          <td>${escapeHtml(r.number)}</td>
+          <td>${r.pgCorrect}/15</td>
+          <td>${r.pgScore}</td>
+          <td>${r.essayTotal !== null ? r.essayTotal : '-'}</td>
+          <td><strong>${r.finalScore !== null ? r.finalScore : '-'}</strong></td>
+          <td><span class="badge ${r.finalScore !== null ? 'badge-success' : 'badge-gold'}">${escapeHtml(r.status)}</span></td>
+          <td><button class="btn btn-primary btn-sm" onclick="openTeacherDetail('${r.id}')">Nilai / Detail</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function openTeacherDetail(id) {
+      const rec = getAllResults().find(r => r.id === id);
+      if (!rec) return;
+      activeGradingId = id;
+
+      document.getElementById('detailStudentName').textContent = rec.name;
+      document.getElementById('detailStudentMeta').textContent = `Kelas ${rec.studentClass} • No. Absen ${rec.number} • Nilai PG: ${rec.pgScore}/60`;
+
+      // Ringkasan PG
+      const letters = ['A', 'B', 'C', 'D'];
+      let pgHtml = '<h4 style="color:var(--navy); margin-bottom:8px;">Ringkasan Jawaban Pilihan Ganda</h4><div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(110px, 1fr)); gap:8px;">';
+      QUESTIONS.filter(q => q.type === 'pg').forEach(q => {
+        const ans = rec.answers[q.id];
+        const correct = ans === q.answer;
+        pgHtml += `
+          <div style="padding:8px; border-radius:6px; border:1px solid #cbd5e1; font-size:0.84rem; background:${correct ? '#dcfce7' : '#fee2e2'};">
+            <strong>No ${q.id}:</strong> ${ans !== undefined ? letters[ans] : '-'} (${correct ? 'Benar' : 'Kunci: ' + letters[q.answer]})
+          </div>
+        `;
+      });
+      pgHtml += '</div>';
+      document.getElementById('teacherPgReview').innerHTML = pgHtml;
+
+      // Penilaian Essay
+      let essayHtml = '';
+      QUESTIONS.filter(q => q.type === 'essay').forEach(q => {
+        const ans = rec.answers[q.id] || '(Tidak dijawab)';
+        const prevScore = rec.essayScores && rec.essayScores[q.id] !== undefined ? rec.essayScores[q.id] : '';
+        essayHtml += `
+          <div class="essay-grade-card">
+            <div style="font-weight:700; color:var(--navy); margin-bottom:6px;">Soal ${q.id} (${q.topic})</div>
+            <p style="font-size:0.94rem; margin-bottom:10px;">${escapeHtml(q.text)}</p>
+            <div style="background:#fff; border:1px solid #e2e8f0; padding:12px; border-radius:6px; margin-bottom:10px;">
+              <small style="color:var(--text-muted); font-weight:600; display:block; margin-bottom:4px;">Jawaban Siswa:</small>
+              <div>${escapeHtml(ans)}</div>
+            </div>
+            <div class="rubric-box">
+              <strong>Pedoman Jawaban:</strong> ${escapeHtml(q.answerKey)}<br>
+              <strong>Rubrik Penilaian:</strong> ${escapeHtml(q.rubric)}
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; margin-top:8px;">
+              <label style="font-weight:600; font-size:0.9rem;">Skor (0–${ESSAY_MAX_POINT}):</label>
+              <input type="number" class="form-control essay-score-input" data-qid="${q.id}" min="0" max="${ESSAY_MAX_POINT}" value="${prevScore}" style="width:100px; padding:8px 10px;">
+            </div>
+          </div>
+        `;
+      });
+      document.getElementById('teacherEssayReview').innerHTML = essayHtml;
+      document.getElementById('teacherDetailCard').style.display = 'block';
+      document.getElementById('teacherDetailCard').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function closeTeacherDetail() {
+      document.getElementById('teacherDetailCard').style.display = 'none';
+      activeGradingId = null;
+    }
+
+    function saveEssayGrades() {
+      const results = getAllResults();
+      const idx = results.findIndex(r => r.id === activeGradingId);
+      if (idx === -1) return;
+
+      const inputs = document.querySelectorAll('.essay-score-input');
+      let totalEssay = 0;
+      const scores = {};
+
+      for (const inp of inputs) {
+        let val = parseFloat(inp.value);
+        if (isNaN(val)) val = 0;
+        if (val < 0) val = 0;
+        if (val > ESSAY_MAX_POINT) val = ESSAY_MAX_POINT;
+        scores[inp.dataset.qid] = val;
+        totalEssay += val;
+      }
+
+      results[idx].essayScores = scores;
+      results[idx].essayTotal = totalEssay;
+      results[idx].finalScore = results[idx].pgScore + totalEssay;
+      results[idx].status = 'Selesai Dinilai';
+
+      saveAllResults(results);
+      renderTeacherTable();
+      closeTeacherDetail();
+      showToast('Nilai essay disimpan & nilai akhir diperbarui.');
+    }
+
+    function triggerImportJSON() {
+      document.getElementById('importJsonInput').click();
+    }
+
+    function handleImportJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          const list = Array.isArray(imported) ? imported : [imported];
+          const current = getAllResults();
+          let added = 0;
+
+          list.forEach(item => {
+            if (item && item.id && item.name && !current.some(c => c.id === item.id)) {
+              current.push(item);
+              added++;
+            }
+          });
+
+          saveAllResults(current);
+          renderTeacherTable();
+          showToast(`${added} data hasil siswa berhasil diimpor.`);
+        } catch (err) {
+          showToast('File JSON tidak valid.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function exportTeacherCSV() {
+      const results = getAllResults();
+      if (results.length === 0) {
+        showToast('Belum ada data untuk diekspor.');
+        return;
+      }
+      const headers = ['No', 'Nama Lengkap', 'Kelas', 'No Absen', 'PG Benar', 'Nilai PG', 'Nilai Essay', 'Nilai Akhir', 'Status'];
+      const rows = results.map((r, i) => [
+        i + 1,
+        `"${(r.name || '').replace(/"/g, '""')}"`,
+        `"${(r.studentClass || '').replace(/"/g, '""')}"`,
+        r.number,
+        r.pgCorrect,
+        r.pgScore,
+        r.essayTotal !== null ? r.essayTotal : '',
+        r.finalScore !== null ? r.finalScore : '',
+        `"${r.status}"`
+      ].join(','));
+
+      const csvContent = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Rekap_Nilai_ASAS_Sejarah_SMAN29_Malteng.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('File CSV berhasil diunduh.');
+    }
+
+    /* =====================================================================
+       INISIALISASI: CEK SESI UJIAN YANG BELUM SELESAI
+       ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_ACTIVE);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && !parsed.submittedAt && parsed.remainingSeconds > 0) {
+            showModal({
+              title: 'Lanjutkan Ujian?',
+              body: `<p>Ditemukan sesi ujian yang belum selesai atas nama <strong>${escapeHtml(parsed.name)}</strong> (${escapeHtml(parsed.studentClass)}). Apakah Anda ingin melanjutkannya?</p>`,
+              buttons: [
+                {
+                  label: 'Mulai Baru',
+                  className: 'btn-outline',
+                  onClick: () => localStorage.removeItem(STORAGE_KEY_ACTIVE)
+                },
+                {
+                  label: 'Lanjutkan',
+                  className: 'btn-primary',
+                  onClick: () => {
+                    currentSession = parsed;
+                    startExam();
+                  }
+                }
+              ]
+            });
+          }
+        }
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
